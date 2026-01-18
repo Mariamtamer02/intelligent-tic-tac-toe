@@ -1,0 +1,52 @@
+numpy
+pytest
+
+Explanation of the Code in heuristics.py
+1. evaluate_board(board)
+This function evaluates the current state of the Tic-Tac-Toe board and assigns a score based on the game's outcome.
+
+Purpose: To determine if the board state results in a win for 'X', a win for 'O', or a draw.
+
+Logic:
+
+Check for 'X' win:
+If any row contains three 'X', return a score of 10.
+If any column contains three 'X', return a score of 10.
+If either diagonal contains three 'X', return a score of 10.
+Check for 'O' win:
+If any row contains three 'O', return a score of -10.
+If any column contains three 'O', return a score of -10.
+If either diagonal contains three 'O', return a score of -10.
+No winner:
+If no winning condition is met, return a score of 0.
+Usage: This function is used by the Minimax algorithm to evaluate the utility of a game state.
+
+2. is_board_full(board)
+This function checks if the Tic-Tac-Toe board is completely filled.
+
+Purpose: To determine if the game has reached a draw (no more moves can be made).
+
+Logic:
+
+Iterate through all cells in the board.
+If all cells are either 'X' or 'O', return True (board is full).
+Otherwise, return False.
+Usage: This function is used to check for terminal states in the game (e.g., draw).
+
+3. get_available_moves(board)
+This function generates a list of all available moves on the board.
+
+Purpose: To identify the empty cells where a player can make a move.
+
+Logic:
+
+Iterate through all rows (r) and columns (c) of the board.
+If a cell is not occupied by 'X' or 'O', add its coordinates (r, c) to the list of available moves.
+Return the list of available moves.
+Usage: This function is used by the Minimax algorithm to explore possible moves.
+
+Summary
+evaluate_board: Assigns a score to the board based on the game's outcome.
+is_board_full: Checks if the board is completely filled (draw condition).
+get_available_moves: Identifies all empty cells where moves can be made.
+These functions are essential for implementing the Minimax algorithm and Alpha-Beta Pruning, as they help evaluate game states, check for terminal conditions, and generate possible moves.
